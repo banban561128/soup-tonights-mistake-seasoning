@@ -20,11 +20,30 @@ ENTRY = (
 )
 
 
+MAX_WORDS = 120
+MAX_CHARS = 780
+
+
+def validate(text: str) -> tuple[int, int]:
+    """Check the entry against the contest limits and return its size."""
+    words = len(text.split())
+    chars = len(text)
+    if words > MAX_WORDS:
+        raise ValueError(f"entry has {words} words, limit is {MAX_WORDS}")
+    if chars > MAX_CHARS:
+        raise ValueError(f"entry has {chars} characters, limit is {MAX_CHARS}")
+    if not text.strip():
+        raise ValueError("entry must not be empty")
+    return words, chars
+
+
 def main() -> None:
+    words, chars = validate(ENTRY)
     output_dir = Path("/output")
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
     print(ENTRY)
+    print(f"\n[{words} words, {chars} characters]")
 
 
 if __name__ == "__main__":

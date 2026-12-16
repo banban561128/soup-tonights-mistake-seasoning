@@ -21,7 +21,7 @@ The script creates `/output` if needed and writes the entry text to
 ## Entry size
 
 - Words: 83 (contest limit: 120)
-- Characters: 546 (contest limit: 780)
+- Characters: 542 (contest limit: 780)
 
 ## License
 
